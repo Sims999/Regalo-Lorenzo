@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Operazione: Lorenzo</title>
+<style>
+:root{--gold:#e8c66a;--gold2:#fff0b0;--ink:#090909}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080808;color:#f8f3e7;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#292115 0,#11100d 36%,#070707 75%)}
+#stars{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#d7b85c 1px,transparent 1px);background-size:91px 91px,137px 137px;background-position:0 0,40px 60px;animation:drift 35s linear infinite}
+@keyframes drift{to{background-position:180px 260px,-120px 190px}}
+.wrap{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:28px 16px}
+.panel{width:min(720px,100%);text-align:center;padding:clamp(25px,6vw,58px);border:1px solid #8e7339;border-radius:26px;background:linear-gradient(145deg,rgba(30,27,20,.94),rgba(8,8,8,.96));box-shadow:0 25px 90px #000b,inset 0 0 35px #d8b6530a;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:8px;border:1px solid #c5a75a33;border-radius:19px;pointer-events:none}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:.72rem;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,8vw,5rem);line-height:1.02;margin:18px 0;color:var(--gold2);text-shadow:0 0 28px #d4ae4c40}
+h2{font-family:Georgia,serif;font-size:clamp(1.8rem,5vw,3rem);color:var(--gold2);margin:12px 0}
+p{color:#d8d0bd;line-height:1.7;font-size:clamp(1rem,2.7vw,1.12rem);max-width:540px;margin:12px auto}
+.highlight{color:#fff0b0;font-weight:800}
+button{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(135deg,#fff0b0,#c49b3f);color:#17120a;font-weight:900;letter-spacing:.04em;font-size:.95rem;cursor:pointer;box-shadow:0 8px 28px #c49b3f33;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:active{transform:scale(.98)}
+.actions{margin-top:28px}
+.hidden{display:none!important}
+.seal{font-size:3.2rem;margin:10px auto 18px;filter:drop-shadow(0 0 18px #e6c46a55);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 28px #e6c46a99)}}
+.tag{display:inline-block;border:1px solid #a78948;color:#e8d49b;border-radius:999px;padding:7px 13px;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+.gift{width:142px;height:118px;margin:24px auto 18px;position:relative;cursor:pointer;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.gift .lid{position:absolute;top:15px;left:0;width:142px;height:30px;background:linear-gradient(90deg,#9b7428,#f5d77e,#a77e2c);border-radius:5px;z-index:2}
+.gift .box{position:absolute;left:9px;top:43px;width:124px;height:75px;background:linear-gradient(90deg,#8b6725,#e4bd5e,#987027);border-radius:0 0 8px 8px}
+.gift .ribbon{position:absolute;top:15px;left:60px;width:22px;height:103px;background:linear-gradient(90deg,#fff0b0,#b68b34,#f8df91);z-index:3}
+.gift .bow{position:absolute;top:0;left:48px;width:47px;height:25px;border:9px solid #e8c66a;border-radius:50% 50% 10% 50%;transform:rotate(22deg);z-index:4}
+.gift .bow:after{content:"";position:absolute;width:37px;height:25px;border:9px solid #f4d982;border-radius:50% 50% 50% 10%;left:10px;top:-9px;transform:rotate(-45deg)}
+.scratch-shell{width:min(470px,100%);margin:26px auto 8px;padding:12px;border-radius:20px;background:linear-gradient(135deg,#8b6a2d,#f0d47c,#98712b);box-shadow:0 18px 45px #0009}
+.scratch-card{position:relative;min-height:210px;border-radius:12px;background:radial-gradient(circle at 50% 0,#3a3020,#11100d 70%);overflow:hidden;display:grid;place-items:center;padding:24px}
+.prize{width:100%;padding:12px}
+.prize .small{color:#d6bd7a;letter-spacing:.2em;font-size:.72rem;text-transform:uppercase}
+.prize strong{display:block;color:#ffedab;font: bold clamp(1.6rem,6vw,2.5rem) Georgia,serif;margin:12px 0;overflow-wrap:anywhere}
+.prize code{color:#fff;font-size:1.25rem;letter-spacing:.13em}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.scratch-hint{font-size:.85rem;color:#c9b982;margin-top:12px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+.footer{font-size:.75rem;color:#897f68;margin-top:28px}
+@media(max-width:420px){.panel{padding:28px 19px}.scratch-card{min-height:190px}}
+</style>
+</head>
+<body>
+<div id="stars"></div><canvas id="confetti"></canvas>
+<main class="wrap">
+<section class="panel" id="intro">
+  <div class="eyebrow">Messaggio riservato · Accesso personale</div>
+  <div class="seal">🕵️‍♂️</div>
+  <div class="tag">Operazione speciale</div>
+  <h1>Ciao Lorenzo.</h1>
+  <p>Sei stato selezionato per una missione di altissima importanza.</p>
+  <p>Dopo un'attenta pianificazione — durata circa il tempo di mettersi d'accordo — abbiamo preparato qualcosa per te.</p>
+  <p><span class="highlight">Destinazione: Roma Est.</span><br>Il tuo obiettivo? Recuperare il premio.</p>
+  <div class="actions"><button id="start">AVVIA LA MISSIONE →</button></div>
+  <div class="footer">CLASSIFICATO · NON GIRARE QUESTO MESSAGGIO A CASO</div>
+</section>
+
+<section class="panel hidden" id="giftScreen">
+  <div class="eyebrow">Fase 02 · Pacco in arrivo</div>
+  <h2>Un piccolo dettaglio...</h2>
+  <p>Non aspettarti fuochi d'artificio: abbiamo investito tutto nel regalo. E in questa grafica, evidentemente.</p>
+  <div class="gift" aria-label="Scatola regalo"><div class="lid"></div><div class="box"></div><div class="ribbon"></div><div class="bow"></div></div>
+  <p>Il premio è protetto da un sofisticatissimo sistema di sicurezza.</p>
+  <p><span class="highlight">Si chiama: gratta e scopri.</span> La tecnologia, a volte, è imbattibile.</p>
+  <div class="actions"><button id="openGift">SBLOCCA IL REGALO ✨</button></div>
+</section>
+
+<section class="panel hidden" id="scratchScreen">
+  <div class="eyebrow">Fase 03 · Sblocco premio</div>
+  <h2>Gratta, Lorenzo!</h2>
+  <p>Qui sotto si nasconde il tuo buono da spendere a <span class="highlight">Roma Est</span>.</p>
+  <p>Gratta con il dito o con il mouse. Niente trucchi: al massimo qualche briciola di pixel.</p>
+  <div class="scratch-shell">
+    <div class="scratch-card" id="scratchCard">
+      <div class="prize">
+        <div class="small">Premio sbloccato · Roma Est</div>
+        <strong>BUONO REGALO</strong>
+        <div class="small">Il tuo codice è</div>
+        <!-- SOSTITUISCI IL TESTO QUI SOTTO CON IL CODICE DEL BUONO -->
+        <code id="voucherCode">INSERISCI-QUI-IL-CODICE</code>
+      </div>
+      <canvas id="scratch"></canvas>
+    </div>
+  </div>
+  <div class="scratch-hint" id="hint">Tieni premuto e gratta la superficie dorata ✨</div>
+  <div class="actions"><button id="copy" class="hidden">COPIA IL CODICE</button></div>
+  <p class="footer">Una volta scoperto, il codice resta visibile. Fanne buon uso!</p>
+</section>
+
+<section class="panel hidden" id="finalScreen">
+  <div class="eyebrow">Missione completata</div>
+  <div class="seal">🏆</div>
+  <h2>Obiettivo raggiunto!</h2>
+  <p>Lorenzo, ora non ti resta che andare a <span class="highlight">Roma Est</span> e scegliere qualcosa che ti renda felice.</p>
+  <p>Te lo meriti. E se ci metti troppo a decidere, il problema sarà solo tuo. 😂</p>
+  <div class="actions"><button id="backToCode">RIVEDI IL CODICE</button></div>
+  <div class="footer">FINE DELLA COMUNICAZIONE · BUON DIVERTIMENTO!</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){['intro','giftScreen','scratchScreen','finalScreen'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+$('start').addEventListener('click',()=>show('giftScreen'));
+$('openGift').addEventListener('click',()=>{show('scratchScreen');initScratch();});
+$('backToCode').addEventListener('click',()=>show('scratchScreen'));
+$('copy').addEventListener('click',async()=>{
+  const code=$('voucherCode').textContent.trim();
+  try{
+    if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(code);}
+    else {
+      const field=document.createElement('textarea');
+      field.value=code;field.setAttribute('readonly','');
+      field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);
+      field.select();field.setSelectionRange(0,field.value.length);
+      const ok=document.execCommand('copy');field.remove();
+      if(!ok) throw new Error('copy non disponibile');
+    }
+    $('copy').textContent='CODICE COPIATO ✓';
+  }catch(e){
+    $('copy').textContent='TIENI PREMUTO SUL CODICE PER COPIARLO';
+  }
+});
+let initialized=false, scratched=false;
+function initScratch(){
+ if(initialized)return; initialized=true;
+ const canvas=$('scratch'), card=$('scratchCard'),ctx=canvas.getContext('2d');
+ const resize=()=>{
+   const r=card.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
+   canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   const g=ctx.createLinearGradient(0,0,r.width,r.height);
+   g.addColorStop(0,'#a77e2e');g.addColorStop(.28,'#f8e6a1');g.addColorStop(.55,'#c59b43');g.addColorStop(.8,'#f6df91');g.addColorStop(1,'#98702a');
+   ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,r.width,r.height);
+   ctx.fillStyle='rgba(55,39,12,.18)';
+   for(let i=0;i<70;i++){let x=Math.random()*r.width,y=Math.random()*r.height;ctx.beginPath();ctx.arc(x,y,Math.random()*1.7,0,Math.PI*2);ctx.fill();}
+   ctx.fillStyle='#332710';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.font='800 16px system-ui';ctx.fillText('GRATTA QUI',r.width/2,r.height/2-9);
+   ctx.font='30px system-ui';ctx.fillText('✦  ✧  ✦',r.width/2,r.height/2+27);
+ };
+ resize();window.addEventListener('resize',resize);
+ let down=false;
+ function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+ let lastPoint=null;
+ function erase(e){
+   if(!down)return;
+   const p=point(e);ctx.globalCompositeOperation='destination-out';
+   ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=46;
+   if(lastPoint){ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y);ctx.lineTo(p.x,p.y);ctx.stroke();}
+   ctx.beginPath();ctx.arc(p.x,p.y,23,0,Math.PI*2);ctx.fill();
+   lastPoint=p;checkProgress();
+ }
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();down=true;lastPoint=null;try{canvas.setPointerCapture(e.pointerId);}catch(_){}erase(e);});
+ canvas.addEventListener('pointermove',e=>{if(down)e.preventDefault();erase(e);});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>{down=false;lastPoint=null;}));
+ function checkProgress(){
+   if(scratched)return;
+   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+   let clear=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i]<40)clear++;
+   if(clear/(pixels.length/4)>.43){
+     scratched=true;ctx.clearRect(0,0,canvas.width,canvas.height);
+     $('hint').textContent='🎉 Premio sbloccato! Il codice è tutto tuo.';
+     $('copy').classList.remove('hidden');confetti();
+     setTimeout(()=>show('finalScreen'),4200);
+   }
+ }
+}
+function confetti(){
+ const c=$('confetti'),x=c.getContext('2d');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;
+ x.scale(devicePixelRatio,devicePixelRatio);
+ const bits=Array.from({length:150},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight,v:2+Math.random()*4,s:3+Math.random()*5,a:Math.random()*6.28,spin:(Math.random()-.5)*.2}));
+ let frames=0;
+ function draw(){x.clearRect(0,0,innerWidth,innerHeight);bits.forEach(b=>{b.y+=b.v;b.x+=Math.sin(b.a+=b.spin)*1.8;x.save();x.translate(b.x,b.y);x.rotate(b.a);x.fillStyle=['#f6dc91','#d4ad4e','#fff4c9','#a77b2a'][Math.floor(Math.random()*4)];x.fillRect(0,0,b.s,b.s*1.7);x.restore();});if(++frames<180)requestAnimationFrame(draw);else x.clearRect(0,0,innerWidth,innerHeight);}
+ draw();
+}
+</script>
+</body>
+</html>
